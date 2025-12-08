@@ -3,9 +3,10 @@ import 'package:task11_playlist/core/theme/app_colors.dart';
 
 class AppConstants {
   static const Gradient linearGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
     colors: [AppColors.blueColor, AppColors.purpleColor],
+    stops: [0.0, .8],
   );
 
   static const Gradient circleGradient = RadialGradient(

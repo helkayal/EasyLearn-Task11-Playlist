@@ -12,23 +12,23 @@ abstract final class AppTheme {
     textTheme: const TextTheme(
       titleLarge: TextStyle(
         color: AppColors.whiteColor,
-        fontSize: 22,
+        fontSize: 20,
         fontWeight: FontWeight.w700,
       ),
       titleMedium: TextStyle(
         color: AppColors.whiteColor,
         fontSize: 18,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w600,
       ),
       bodyLarge: TextStyle(
         color: AppColors.whiteColor,
-        fontSize: 18,
-        fontWeight: FontWeight.w600,
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
       ),
       bodyMedium: TextStyle(
         color: AppColors.whiteColor,
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
       ),
       labelMedium: TextStyle(
         color: AppColors.blueColor,
