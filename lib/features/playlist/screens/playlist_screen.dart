@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:task11_playlist/core/theme/app_colors.dart';
+import 'package:task11_playlist/features/playlist/screens/track_details_screen.dart';
 import 'package:task11_playlist/features/playlist/views/playlist_view.dart';
 import 'package:task11_playlist/features/playlist/model/traack_dm.dart';
 import 'package:task11_playlist/features/widgets/custom_icon.dart';
@@ -97,29 +98,47 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
 
               if (selectedIndex != -1)
                 Positioned(
-                  top: size.height * 0.25 - 60,
+                  top: size.height * 0.25 - 65,
                   left: 5,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.blackColor.withValues(alpha: .6),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          playlist[selectedIndex].title,
-                          style: Theme.of(context).textTheme.titleMedium,
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => TrackDetailsScreen(
+                            player: player,
+                            selectedIndex: selectedIndex,
+                            onIndexChanged: (newIndex) {
+                              setState(() {
+                                selectedIndex = newIndex;
+                              });
+                            },
+                          ),
                         ),
-                        Text(
-                          playlist[selectedIndex].artist,
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                      ],
+                      );
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.blackColor.withValues(alpha: .6),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            playlist[selectedIndex].title,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          Text(
+                            playlist[selectedIndex].artist,
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

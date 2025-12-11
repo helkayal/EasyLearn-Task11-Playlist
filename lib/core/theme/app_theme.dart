@@ -30,6 +30,11 @@ abstract final class AppTheme {
         fontSize: 14,
         fontWeight: FontWeight.w400,
       ),
+      bodySmall: TextStyle(
+        color: AppColors.whiteColor,
+        fontSize: 12,
+        fontWeight: FontWeight.w400,
+      ),
       labelMedium: TextStyle(
         color: AppColors.blueColor,
         fontSize: 16,
