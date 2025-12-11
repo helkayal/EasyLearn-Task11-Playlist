@@ -1,19 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:task11_playlist/core/theme/app_colors.dart';
 import 'package:task11_playlist/core/utils/app_string.dart';
+import 'package:task11_playlist/features/playlist/model/traack_dm.dart';
 import 'package:task11_playlist/features/playlist/widgets/track_card.dart';
 
 class PlaylistView extends StatelessWidget {
-  const PlaylistView({super.key});
+  final ValueChanged<int>? onTrackSelected;
+  final int selectedIndex;
+
+  const PlaylistView({
+    super.key,
+    required this.onTrackSelected,
+    required this.selectedIndex,
+  });
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+
     return Container(
       width: size.width,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppColors.blackColor,
-        borderRadius: const BorderRadius.only(
+        borderRadius: BorderRadius.only(
           topLeft: Radius.circular(30),
           topRight: Radius.circular(30),
         ),
@@ -32,13 +41,18 @@ class PlaylistView extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.only(left: 5),
                 child: ListView.separated(
+                  key: const PageStorageKey('playlistScroll'),
                   itemBuilder: (context, index) {
-                    return TrackCard(index: index);
+                    return InkWell(
+                      onTap: () => onTrackSelected?.call(index),
+                      child: TrackCard(
+                        index: index,
+                        selectedIndex: selectedIndex,
+                      ),
+                    );
                   },
-                  separatorBuilder: (context, index) {
-                    return const SizedBox(height: 10);
-                  },
-                  itemCount: 18,
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  itemCount: playlist.length,
                 ),
               ),
             ),
